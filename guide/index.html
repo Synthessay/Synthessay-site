@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your free guide - Synthessay</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F2EDE4;color:#111;font-family:Inter,Arial,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+.logo{font-family:Anton,Impact,sans-serif;font-size:30px;text-transform:uppercase}
+.logo span{color:#E8441A}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(44px,9vw,72px);line-height:.95;margin:28px 0 0}
+h1 em{font-style:normal;color:#E8441A}
+p{font-size:16px;line-height:1.5;color:#4A4A4A;margin:18px 0 0}
+a.btn{display:inline-flex;align-items:center;min-height:54px;margin-top:26px;padding:0 28px;border-radius:999px;background:#E8441A;color:#111;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">Synth<span>/</span>essay</div>
+  <h1>Your guide is <em>on its way.</em></h1>
+  <p>If it doesn't open in a moment, tap the button.</p>
+  <a class="btn" href="/synthessay-guide.pdf?v=5">Open the free guide →</a>
+</main>
+<script>
+(function(){
+  var target='/synthessay-guide.pdf?v=5', gone=false;
+  function go(){ if(!gone){ gone=true; window.location.replace(target); } }
+  window.goatcounter={no_onload:true};
+  var s=document.createElement('script');
+  s.async=true; s.src='//gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter','https://synthessay.goatcounter.com/count');
+  s.onload=function(){
+    try{ window.goatcounter.count({path:'guide-link', title:'Guide download via short link', event:true}); }catch(e){}
+    setTimeout(go,400);
+  };
+  s.onerror=go;
+  document.head.appendChild(s);
+  setTimeout(go,1500);
+})();
+</script>
+</body>
+</html>
