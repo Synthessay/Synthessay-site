@@ -3,159 +3,320 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Synthessay - essay logic, active note-taking and NotebookLM research</title>
-<meta name="description" content="Study skills for essay-heavy degrees. Learn what makes a good essay work, take notes that build your argument, and research faster with NotebookLM. Never essay writing.">
-<meta property="og:title" content="Synthessay">
-<meta property="og:description" content="Learn what makes a good essay work, take notes that build your argument, and research faster with NotebookLM.">
+<title>Synthessay - write essays with AI. Let AI start it, you finish it.</title>
+<meta name="description" content="A repeatable method for writing essays with AI - research, draft, rework. Spend less time on the blank page and more on argument, evidence and analysis. You stay the author.">
+<meta property="og:title" content="Synthessay - Let AI start it. You finish it.">
+<meta property="og:description" content="A repeatable method for writing essays with AI - research, draft, rework. Free guide inside.">
 <meta property="og:image" content="https://synthessay.com/profile-picture.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="profile-picture.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&amp;family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <style>
-body{margin:0;background:#FBF8F1}
-a{color:#131A33}a:hover{color:#C4111C}
-</style>
-<style>html{scroll-behavior:smooth}*{box-sizing:border-box}</style>
-<style>
-@media (max-width: 560px){
-  .paper-text{font-size:12px !important; white-space:nowrap; left:72px !important}
-  .paper-note{font-size:24px !important; bottom:22px !important}
-  .example{padding-left:84px !important}
-  .example > div:first-child{left:72px !important}
-  .example > div:nth-child(2){width:58px !important; left:8px !important; font-size:18px !important}
+:root{--cream:#F2EDE4;--ink:#111;--orange:#E8441A;--deep:#B8330F;--line:#E2DBCF;--soft:#4A4A4A;--hl:#FBD3C3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+a:hover{color:var(--orange)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.display{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.93;margin:0}
+.display em{font-style:normal;color:var(--orange)}
+.chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;font-size:13px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.btn-primary{background:var(--orange);color:var(--ink)}
+.btn-primary:hover{background:#d63a12;color:var(--ink)}
+.btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--cream)}
+mark{background:var(--hl);color:var(--ink);padding:1px 2px;border-radius:3px}
+
+/* header */
+header{padding:22px 0}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:Anton,Impact,sans-serif;font-size:30px;text-transform:uppercase;text-decoration:none;color:var(--ink);letter-spacing:.01em}
+.logo span{color:var(--orange)}
+nav{display:flex;flex-wrap:wrap;gap:24px;align-items:center;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+nav a{text-decoration:none}
+nav .nav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--cream)}
+nav .nav-cta:hover{background:var(--orange);color:var(--ink)}
+
+/* hero */
+.hero{padding:28px 0 96px}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.hero-copy{flex:999 1 520px;min-width:0}
+.hero h1{margin-top:20px;font-size:clamp(64px,9.2vw,118px)}
+.hero p.lede{margin:24px 0 0;max-width:500px;font-size:18px;line-height:1.55;color:#3B3B3B}
+.hero .ctas{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.hero .note{margin-top:14px;font-size:14px;color:#5A554D}
+
+.panel{flex:1 1 400px;min-width:0;max-width:520px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 70px rgba(17,17,17,.10);padding:20px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tab{min-height:44px;padding:0 12px;border-radius:10px;border:0;cursor:pointer;text-align:left;font-family:Inter,Arial,sans-serif;font-weight:600;font-size:13px;background:var(--cream);color:#5A554D}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+.tab:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.tabpanel[hidden]{display:none}
+.prompt{margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.55}
+.prompt .lab{display:flex;justify-content:space-between;gap:10px;color:#8F887D;margin-bottom:4px}
+.prompt .key{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--hl);vertical-align:-1px}
+.prompt b{font-weight:700}
+.prompt .gap{color:#8F887D}
+.panel .aside{margin-top:12px;font-size:13px;line-height:1.5;color:#5A554D}
+.panel .aside b{color:var(--ink)}
+.checklist{margin-top:16px}
+.checklist h3{margin:0 0 10px;font-size:14px;font-weight:600}
+.checklist label{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:#2A2A2A;margin-top:9px;cursor:pointer}
+.checklist input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;border-radius:5px;border:1.5px solid #C9C3B8;background:#fff;display:inline-grid;place-content:center;cursor:pointer}
+.checklist input:checked{background:var(--orange);border-color:var(--orange)}
+.checklist input:checked::after{content:"✓";color:#fff;font-size:12px;line-height:1}
+.checklist input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.panel .author{margin-top:16px;font-size:12px;color:#8F887D}
+.panel .author b{color:var(--orange);font-weight:600}
+
+/* sections */
+section.block{padding:96px 0;border-top:1.5px solid var(--ink)}
+.split{display:flex;flex-wrap:wrap;gap:56px}
+.split > *{min-width:0}
+.block h2{font-size:clamp(48px,6.4vw,84px);margin-top:20px}
+.block h2.sm{font-size:clamp(40px,5vw,64px)}
+.body{font-size:18px;line-height:1.65;color:#2F2F2F}
+.body p{margin:0 0 18px}
+.story-body{padding-top:52px}
+
+.stages{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{border-radius:18px;background:#fff;border:1px solid var(--line);padding:28px}
+.card .n{font-weight:700;font-size:13px;color:var(--deep)}
+.card h3{margin:14px 0 0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;line-height:1}
+.card p{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--soft)}
+
+.guide{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.guide-copy{flex:999 1 480px;min-width:0}
+.guide-copy ul{margin:24px 0 0;padding:0;list-style:none}
+.guide-copy li{position:relative;padding-left:20px;margin-top:12px;font-size:17px;line-height:1.5;color:#2F2F2F}
+.guide-copy li:before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--orange)}
+.cover{flex:1 1 300px;max-width:360px;aspect-ratio:210/297;background:var(--cream);border:1px solid var(--line);border-radius:6px;box-shadow:0 24px 60px rgba(17,17,17,.14);padding:26px;display:flex;flex-direction:column;transform:rotate(1.5deg)}
+.cover .top{display:flex;justify-content:space-between;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.cover .top span:first-child{font-family:Anton,Impact,sans-serif;font-size:14px;letter-spacing:.01em}
+.cover .top span:first-child b{color:var(--orange);font-weight:400}
+.cover .t{margin-top:28px;font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:44px;line-height:.92}
+.cover .t em{font-style:normal;color:var(--orange)}
+.cover .rows{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.cover .rows div{display:flex;gap:10px;align-items:baseline;border-top:1px solid #D9D2C5;padding-top:8px;font-size:11px;color:#333}
+.cover .rows b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px;color:var(--orange)}
+
+.quotes{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+figure.q{margin:0;border-radius:18px;background:#fff;border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:18px}
+figure.q .mk{font-family:Anton,Impact,sans-serif;font-size:64px;line-height:.6;color:var(--orange)}
+figure.q blockquote{margin:0;font-size:18px;line-height:1.5;font-weight:500}
+figure.q figcaption{margin-top:auto;font-family:"IBM Plex Mono",monospace;font-size:12px;color:#6A655E}
+.disclaimer{margin:22px 0 0;max-width:820px;font-size:14px;line-height:1.55;color:#5A554D}
+.disclaimer b{color:var(--ink)}
+
+footer{padding:28px 0 40px;border-top:1px solid #D9D2C5}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between}
+footer p{margin:0;font-size:13px;line-height:1.5;color:#5A554D;max-width:520px}
+footer p b{color:var(--ink)}
+footer .links{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;font-weight:600}
+.contact{margin:40px 0 0;font-size:15px;color:var(--soft)}
+.contact a{font-weight:600}
+
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  nav{gap:16px;font-size:13px}
+  .hero{padding-bottom:64px}
+  section.block{padding:64px 0}
+  .tab{font-size:12px;padding:0 8px}
+  .cover{transform:none;margin:0 auto;max-width:280px}
+  .story-body{padding-top:0}
+  .split{gap:28px}
 }
 </style>
 </head>
 <body>
-<div style="width: 100%; background: #FBF8F1; color: #131A33; font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;">
 
-  <header style="max-width: 1200px; margin: 0 auto; padding: 22px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
-    <a href="#top" aria-label="Synthessay home" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
-      <svg width="46" height="28" viewBox="0 0 80 48" aria-hidden="true"><circle cx="10" cy="34" r="6" fill="#131A33"></circle><circle cx="33" cy="31" r="9" fill="#131A33"></circle><circle cx="63" cy="27" r="13" fill="#E3121F"></circle></svg>
-      <span style="font-family: Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; font-weight: 600; font-size: 28px; letter-spacing: -0.02em; color: #131A33; line-height: 1;">Synthessay<span style="color: #E3121F;">.</span></span>
-    </a>
-    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center; font-size: 15px; font-weight: 500;">
-      <a href="#what" style="text-decoration: none;">What you'll learn</a>
-      <a href="#guide" style="text-decoration: none;">Free guide</a>
-      <a href="#how" style="text-decoration: none;">How it works</a>
-      <a href="https://www.instagram.com/remember.2.study/" style="text-decoration: none;">Instagram</a>
-      <a href="https://www.tiktok.com/@remember.2.study" style="text-decoration: none;">TikTok</a>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Synthessay home">Synth<span>/</span>essay</a>
+    <nav aria-label="Main">
+      <a href="#method">Method</a>
+      <a href="#story">Our story</a>
+      <a href="https://www.instagram.com/remember.2.study/">Instagram</a>
+      <a href="https://www.tiktok.com/@remember.2.study">TikTok</a>
+      <a class="nav-cta" href="#guide">Free guide</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <section id="top" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 88px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
-    <div style="flex: 999 1 460px; min-width: 0;">
-      <p style="margin: 0 0 22px; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #C4111C;">Study skills for essay-heavy degrees</p>
-      <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; font-weight: 600; font-size: clamp(44px, 6.4vw, 78px); line-height: 1.02; letter-spacing: -0.02em;">Helping your thoughts <span style="position: relative; display: inline-block; padding: 0 6px;">flow<svg viewBox="0 0 220 110" aria-hidden="true" preserveAspectRatio="none" style="position: absolute; left: -14px; top: -10px; width: calc(100% + 28px); height: calc(100% + 18px); overflow: visible;"><path d="M30 18 C 90 -6, 205 4, 212 50 C 218 96, 70 112, 22 84 C -12 62, 14 22, 96 12" fill="none" stroke="#E3121F" stroke-width="5" stroke-linecap="round"></path></svg></span> on the page.</h1>
-      <p style="margin: 28px 0 0; max-width: 46ch; font-size: 19px; line-height: 1.6; color: #3A4060;">Learn what makes a good essay work, take notes that actually build your argument, and get through your reading list faster with NotebookLM. So you can write strong essays yourself, consistently.</p>
-      <div id="guide" style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
-        <a href="synthessay-guide.pdf?v=4" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #131A33; color: #FBF8F1; text-decoration: none; font-weight: 600; font-size: 16px;">Get the free NotebookLM guide</a>
-        <a href="mailto:hello@synthessay.com?subject=Premium%20waitlist" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 1.5px solid #131A33; color: #131A33; text-decoration: none; font-weight: 600; font-size: 16px;">Premium guide - join the waitlist</a>
-      </div>
-      <div style="margin-top: 14px; display: flex; align-items: center; gap: 8px; font-family: Caveat, cursive; font-size: 28px; color: #C4111C;">
-        <svg width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><path d="M42 30 C 30 30, 14 24, 8 6 M8 6 L 3 16 M8 6 L 17 11" fill="none" stroke="#E3121F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        <span>it's free - 6 pages, no catch</span>
-      </div>
-    </div>
-
-    <div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center;">
-      <div role="img" aria-label="An essay page marked up in red pen" style="position: relative; width: 100%; max-width: 440px; aspect-ratio: 4 / 5; background: #FFFFFF; border-radius: 6px; box-shadow: 0 1px 2px rgba(19,26,51,0.06), 0 18px 50px rgba(19,26,51,0.12); transform: rotate(1.6deg); overflow: hidden; background-image: repeating-linear-gradient(#FFFFFF 0px, #FFFFFF 33px, #D9E2EF 33px, #D9E2EF 34px); background-position: 0 58px;">
-        <div style="position: absolute; top: 0; bottom: 0; left: 62px; width: 2px; background: rgba(227,18,31,0.55);"></div>
-        <div class="paper-text" style="position: absolute; left: 82px; right: 26px; top: 66px; font-family: Fraunces, Georgia, serif; font-variation-settings: 'opsz' 14; font-size: 15px; line-height: 34px; color: #2A3150;">
-          <div style="font-weight: 600;">To what extent did print change</div>
-          <div style="font-weight: 600;">religious authority in early</div>
-          <div style="font-weight: 600;">modern England?</div>
-          <div>&nbsp;</div>
-          <div>Historians have long argued that the</div>
-          <div>printing press <span style="text-decoration: underline; text-decoration-color: #E3121F; text-decoration-thickness: 2px; text-underline-offset: 4px;">weakened the Church's</span></div>
-          <div><span style="text-decoration: underline; text-decoration-color: #E3121F; text-decoration-thickness: 2px; text-underline-offset: 4px;">grip on belief</span>, yet the evidence</div>
-          <div>from parish records suggests a slower,</div>
-          <div>more uneven story...</div>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="chip"><i></i>The AI essay method</span>
+        <h1 id="hero-h" class="display">Let AI<br>start it.<br><em>You finish it.</em></h1>
+        <p class="lede">Find better sources, get a first draft in minutes, then rework it into something better than you'd write alone, in half the time.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" data-goatcounter-click="guide-download-hero" href="synthessay-guide.pdf?v=5">Get the free guide →</a>
+          <a class="btn btn-ghost" href="#method">How it works</a>
         </div>
-        <div style="position: absolute; left: 6px; top: 228px; width: 54px; font-family: Caveat, cursive; font-size: 21px; line-height: 1; color: #C4111C; transform: rotate(-8deg); text-align: center;">which ones?</div>
-        <div class="paper-note" style="position: absolute; right: 18px; bottom: 40px; font-family: Caveat, cursive; font-size: 30px; color: #C4111C; transform: rotate(-5deg);">clear argument ✓</div>
+        <p class="note">Free, 7 pages, prompts you can copy.</p>
       </div>
-    </div>
-  </section>
 
-  <section id="what" style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 96px; box-sizing: border-box;">
-    <p style="margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #C4111C;">What makes Synthessay different</p>
-    <h2 style="margin: 0; max-width: 22ch; font-family: Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; font-weight: 600; font-size: clamp(32px, 4vw, 46px); line-height: 1.1; letter-spacing: -0.01em;">Not just tools. The thinking behind a good essay.</h2>
-
-    <div style="margin-top: 44px; padding: clamp(24px, 4vw, 44px); border-radius: 18px; background: #FFFFFF; border: 1px solid #E8E2D4; display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
-      <div style="flex: 1 1 320px; min-width: 0;">
-        <div style="font-family: Caveat, cursive; font-weight: 700; font-size: 30px; color: #C4111C;">the bit most guides skip</div>
-        <h3 style="margin: 6px 0 14px; font-family: Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; font-weight: 600; font-size: clamp(28px, 3vw, 36px); line-height: 1.1;">Essay logic, shown with real examples</h3>
-        <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3A4060;">Example essay paragraphs, annotated line by line to explain why they work: the point, the evidence, the analysis and the link back to the question. Once you can see what markers reward, you can do it yourself, essay after essay.</p>
-      </div>
-      <div class="example" role="img" aria-label="An example paragraph annotated in red pen: point, evidence, analysis, link" style="flex: 1 1 420px; min-width: 0; position: relative; padding: 26px 26px 26px 112px; border-radius: 8px; background-color: #FFFFFF; background-image: repeating-linear-gradient(#FFFFFF 0px, #FFFFFF 33px, #D9E2EF 33px, #D9E2EF 34px); box-shadow: 0 1px 2px rgba(19,26,51,0.06), 0 12px 32px rgba(19,26,51,0.10); font-family: Fraunces, Georgia, serif; font-variation-settings: 'opsz' 14; font-size: 15px; line-height: 34px; color: #2A3150;">
-        <div style="position: absolute; top: 0; bottom: 0; left: 96px; width: 2px; background: rgba(227,18,31,0.55);"></div>
-        <div style="position: absolute; left: 10px; top: 26px; width: 80px; display: flex; flex-direction: column; font-family: Caveat, cursive; font-size: 22px; line-height: 34px; color: #C4111C; text-align: right;">
-          <span>point</span>
-          <span>&nbsp;</span>
-          <span>evidence</span>
-          <span>&nbsp;</span>
-          <span>analysis</span>
-          <span>&nbsp;</span>
-          <span>link</span>
+      <div class="panel">
+        <div class="tabs" role="tablist" aria-label="The three stages">
+          <button class="tab" role="tab" id="t-research" aria-controls="p-research" aria-selected="false" tabindex="-1">01 Research</button>
+          <button class="tab" role="tab" id="t-draft" aria-controls="p-draft" aria-selected="true">02 Draft</button>
+          <button class="tab" role="tab" id="t-rework" aria-controls="p-rework" aria-selected="false" tabindex="-1">03 Rework</button>
         </div>
-        <span style="background: rgba(227,18,31,0.10);">Print did not overturn religious authority overnight; it changed who could argue about it.</span> <span style="text-decoration: underline; text-decoration-color: #E3121F; text-decoration-thickness: 2px; text-underline-offset: 4px;">By the 1640s, cheap pamphlets let ordinary readers debate doctrine in their own words.</span> This suggests authority shifted from owning the text to interpreting it, a slower and more uneven change than the "revolution" story implies, <span style="background: rgba(227,18,31,0.10);">which is why the question's "to what extent" matters.</span>
-      </div>
-    </div>
 
-    <div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;">
-      <div style="padding: 32px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E8E2D4;">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#E3121F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg>
-        <h3 style="margin: 16px 0 10px; font-family: Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; font-weight: 600; font-size: 28px; line-height: 1.15;">Active note-taking</h3>
-        <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3A4060;">Stop copying out the reading. Learn to take notes that question, connect and condense, so your notes are already the start of your argument.</p>
-      </div>
-      <div style="padding: 32px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E8E2D4;">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#E3121F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"></path></svg>
-        <h3 style="margin: 16px 0 10px; font-family: Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; font-weight: 600; font-size: 28px; line-height: 1.15;">Faster research with NotebookLM</h3>
-        <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3A4060;">A step-by-step workflow with prompts to copy, for getting through a reading list in a fraction of the time, while the thinking stays yours.</p>
+        <div class="tabpanel" role="tabpanel" id="p-research" aria-labelledby="t-research" hidden>
+          <div class="prompt"><div class="lab"><span>prompt - Claude or ChatGPT</span><span><span class="key"></span> what makes it work</span></div>I'm writing an essay that answers the question: <mark><b>[essay question]</b></mark>. Give me a list of the <mark>key academic books and journal articles</mark>, and the <mark>primary sources</mark>, that would help me answer it. For each one, tell me <mark>who wrote it, when, and why it's useful</mark>.</div>
+          <p class="aside"><b>Check every source is real</b>, then find more in the footnotes of the best ones. Load 7-15 into NotebookLM and interrogate each until you know what it's <b>arguing</b>.</p>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="p-draft" aria-labelledby="t-draft">
+          <div class="prompt"><div class="lab"><span>prompt</span><span><span class="key"></span> what makes it work</span></div>Using <b>all of the sources</b> that I have selected, I would like you to <b>write an essay</b> that answers the question, <mark><i>What can historians learn about medicine from printed books?</i></mark> <span class="gap">[...]</span> It must include <mark>4 main paragraphs</mark>, all of which should have a <mark>clear point, evidence and explanation</mark>. <span class="gap">[...]</span> <b>The main argument</b> of the essay is this: <mark>Printed books can be used to show how practitioners distinguished themselves in a competitive venereal disease treatment market.</mark> <span class="gap">[...]</span> Do it in <mark>3000 words</mark> of prose <mark>without bullet points</mark>.</div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="p-rework" aria-labelledby="t-rework" hidden>
+          <div class="prompt"><div class="lab"><span>weakness found - added to the prompt</span></div><span class="gap">The draft barely used my primary sources, so I added:</span><br><mark>Each main paragraph must analyse at least one of the primary sources I have provided.</mark></div>
+          <div class="checklist">
+            <h3>Your rework checklist</h3>
+            <label><input type="checkbox" checked> <span>Draft read for <b>weaknesses</b>, prompt fixed and re-run</span></label>
+            <label><input type="checkbox" checked> <span><b>Every claim</b> checked against the source</span></label>
+            <label><input type="checkbox"> <span>Your own <b>primary source analysis</b> and judgement added</span></label>
+            <label><input type="checkbox"> <span>Rewritten in <b>your own voice</b></span></label>
+          </div>
+        </div>
+
+        <p class="author"><b>You stay the author.</b> Always follow your university's AI policy.</p>
       </div>
     </div>
   </section>
 
-  <section id="how" style="background: #FFFFFF; border-top: 1px solid #E8E2D4; border-bottom: 1px solid #E8E2D4;">
-    <div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; box-sizing: border-box;">
-      <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; font-weight: 600; font-size: clamp(32px, 4vw, 46px); letter-spacing: -0.01em;">Three stages. Your thinking stays yours.</h2>
-      <div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px;">
-        <div style="padding: 28px; border-radius: 14px; background: #FBF8F1;">
-          <div style="font-family: Caveat, cursive; font-weight: 700; font-size: 54px; line-height: 1; color: #E3121F;">1</div>
-          <h3 style="margin: 12px 0 8px; font-size: 21px;">Source</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A4060;">Load your reading list into NotebookLM and find what each text actually argues, fast.</p>
+  <section class="block" id="method" aria-labelledby="method-h">
+    <div class="wrap">
+      <span class="chip"><i></i>How it works</span>
+      <h2 id="method-h" class="display sm">Research. Draft. <em>Rework.</em></h2>
+      <div class="stages">
+        <div class="card"><div class="n">01</div><h3>Research</h3><p>Ask Claude or ChatGPT for sources, check they're real and find more in the footnotes. Then load the best into NotebookLM and question them until you know what each one argues.</p></div>
+        <div class="card"><div class="n">02</div><h3>Draft</h3><p>Give the AI a brief, not a question - your essay question, your argument, your structure and your word count. It drafts from the sources you chose.</p></div>
+        <div class="card"><div class="n">03</div><h3>Rework</h3><p>Find the draft's weaknesses and fix the prompt. Then check every claim, add your own primary source analysis and judgement, and rewrite it in your own voice.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="guide" aria-labelledby="guide-h">
+    <div class="wrap guide">
+      <div class="guide-copy">
+        <span class="chip"><i></i>Free guide</span>
+        <h2 id="guide-h" class="display sm">The whole method, <em>free.</em></h2>
+        <ul>
+          <li>How to find sources with AI, and check they're real</li>
+          <li>Prompts to interrogate your reading in NotebookLM</li>
+          <li>A real essay prompt, annotated line by line, plus a template to copy</li>
+          <li>How to find a draft's weaknesses and fix them through the prompt</li>
+          <li>A one-page checklist for every essay</li>
+        </ul>
+        <div class="ctas" style="margin-top:30px;display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn btn-primary" data-goatcounter-click="guide-download-section" href="synthessay-guide.pdf?v=5">Get the free guide →</a>
+          <a class="btn btn-ghost" href="mailto:hello@synthessay.com?subject=Premium%20waitlist">Premium - join the waitlist</a>
         </div>
-        <div style="padding: 28px; border-radius: 14px; background: #FBF8F1;">
-          <div style="font-family: Caveat, cursive; font-weight: 700; font-size: 54px; line-height: 1; color: #E3121F;">2</div>
-          <h3 style="margin: 12px 0 8px; font-size: 21px;">Synthesize</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A4060;">Spot where sources link, clash and leave gaps. Find out what they argue. This will help you build your own argument.</p>
-        </div>
-        <div style="padding: 28px; border-radius: 14px; background: #FBF8F1;">
-          <div style="font-family: Caveat, cursive; font-weight: 700; font-size: 54px; line-height: 1; color: #E3121F;">3</div>
-          <h3 style="margin: 12px 0 8px; font-size: 21px;">Write</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A4060;">Structure it, then write every sentence yourself.</p>
+      </div>
+      <div class="cover" role="img" aria-label="Cover of the free Synthessay guide">
+        <div class="top"><span>Synth<b>/</b>essay</span><span>Free guide</span></div>
+        <div class="t">Let AI start it.<br><em>You finish it.</em></div>
+        <div class="rows">
+          <div><b>01</b>Research</div>
+          <div><b>02</b>Draft</div>
+          <div><b>03</b>Rework</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section style="background: #131A33; color: #FBF8F1;">
-    <div style="max-width: 1200px; margin: 0 auto; padding: 84px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between;">
-      <div style="flex: 999 1 420px; min-width: 0;">
-        <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; font-weight: 600; font-size: clamp(30px, 3.8vw, 44px); line-height: 1.1;">Study skills and essay logic, <span style="position: relative; white-space: nowrap;">not essay writing.<svg viewBox="0 0 400 30" aria-hidden="true" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -14px; width: 100%; height: 16px;"><path d="M6 20 C 90 8, 210 4, 300 13 S 380 24, 394 11" fill="none" stroke="#E3121F" stroke-width="7" stroke-linecap="round"></path></svg></span></h2>
-        <p style="margin: 26px 0 0; max-width: 54ch; font-size: 17px; line-height: 1.65; color: rgba(251,248,241,0.78);">Synthessay teaches you how to research, take notes and understand what makes an essay work. Nothing here writes your essay for you, and you should always follow your university's AI policy.</p>
+  <section class="block" id="story" aria-labelledby="story-h">
+    <div class="wrap split">
+      <div style="flex:1 1 360px">
+        <span class="chip"><i></i>Our story</span>
+        <h2 id="story-h" class="display">Built by students,<br><em>for students.</em></h2>
       </div>
-      <a href="synthessay-guide.pdf?v=4" style="flex: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #E3121F; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px;">Get the free guide</a>
+      <div class="body story-body" style="flex:1.25 1 440px">
+        <p>Synthessay started with a history degree, a pile of reading and the same deadlines every humanities student knows. We were told AI couldn't help with real essays. So we tested it on our own work, essay after essay, until we found a way of using it that made the writing <b>faster and better</b>, not blander.</p>
+        <p>What came out of that is the Synthessay method. AI researches and drafts. You bring the argument, check every claim and rewrite it in your own voice. It works for any essay question, in any subject.</p>
+        <p style="margin:0">We still use it ourselves, and everything we teach comes from essays we've actually written.</p>
+      </div>
     </div>
   </section>
 
-  <footer style="max-width: 1200px; margin: 0 auto; padding: 36px 32px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; color: #5A6080;">
-    <span>© <span data-year>2026</span> Synthessay · hello@synthessay.com</span>
-    <span>Study edits and tips on Instagram and TikTok @remember.2.study</span>
-  </footer>
-</div>
-<script>try{document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()})}catch(e){}</script>
+  <section class="block" aria-labelledby="purpose-h" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div style="display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end;justify-content:space-between">
+        <h2 id="purpose-h" class="display sm" style="margin:0">What we're <em>for</em></h2>
+        <p style="margin:0;max-width:520px;font-size:17px;line-height:1.55;color:var(--soft)">AI is changing how work gets written, at university and after it. We want students to come out ahead of that change, not behind it.</p>
+      </div>
+      <div class="stages">
+        <div class="card" style="background:var(--cream)"><div class="n">01</div><h3>Halve the time</h3><p>No more blank page. AI gets you to a first draft fast, so your hours go into argument, evidence and analysis, where the marks are.</p></div>
+        <div class="card" style="background:var(--cream)"><div class="n">02</div><h3>Any essay</h3><p>One repeatable strategy, research, draft, rework, that works for every module, every question and every word count.</p></div>
+        <div class="card" style="background:var(--cream)"><div class="n">03</div><h3>Ready for work</h3><p>Directing AI and judging what it gives you are skills employers now expect. You'll have practised them on every essay.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="team-h" style="border-top:0">
+    <div class="wrap">
+      <div style="display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end;justify-content:space-between">
+        <div>
+          <span class="chip"><i></i>A message from the team</span>
+          <h2 id="team-h" class="display sm">We use it <em>too</em></h2>
+        </div>
+        <p style="margin:0;max-width:440px;font-size:16px;line-height:1.55;color:var(--soft)">The Synthessay team are students. Here's what the method has done for our own essays.</p>
+      </div>
+      <div class="quotes">
+        <figure class="q"><div class="mk" aria-hidden="true">“</div><blockquote>I wrote two 3000-word essays from scratch two days before the deadline and got <mark>a first and a 2:1</mark> by using this method.</blockquote><figcaption>Synthessay team</figcaption></figure>
+        <figure class="q"><div class="mk" aria-hidden="true">“</div><blockquote>I finished my 2500-word essay <mark>a week before the deadline</mark> by using the Synthessay method, which gave me time to spend with my friends.</blockquote><figcaption>Synthessay team</figcaption></figure>
+        <figure class="q"><div class="mk" aria-hidden="true">“</div><blockquote>Most people doing humanities still think that AI can't help you write. Synthessay teaches you exactly how to do it, and write essays that have <mark>style and humanity</mark>.</blockquote><figcaption>Synthessay team</figcaption></figure>
+      </div>
+      <p class="disclaimer">These are our team's own experiences, not typical or promised results. Synthessay teaches a method; your grade depends on your own work, your marker and your university. <b>We don't guarantee better grades, faster results or any other outcome.</b></p>
+      <p class="contact"><b style="color:var(--ink)">Contact us</b> · <a href="mailto:hello@synthessay.com">hello@synthessay.com</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" style="font-size:26px">Synth<span>/</span>essay</a>
+    <p><b>You stay the author.</b> Always follow your university's AI policy and declare AI use where required.</p>
+    <div class="links">
+      <a href="https://www.instagram.com/remember.2.study/">Instagram</a>
+      <a href="https://www.tiktok.com/@remember.2.study">TikTok</a>
+      <a href="mailto:hello@synthessay.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(t){
+    tabs.forEach(function(x){
+      var on=x===t;
+      x.setAttribute('aria-selected',on?'true':'false');
+      x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on;
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t)});
+    t.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(!d)return;
+      e.preventDefault();
+      var n=tabs[(i+d+tabs.length)%tabs.length];select(n);n.focus();
+    });
+  });
+})();
+</script>
+<script data-goatcounter="https://synthessay.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
